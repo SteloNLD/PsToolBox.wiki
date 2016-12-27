@@ -10,21 +10,16 @@ Contains the HTTP Listener Context Object.
 ##$Response
 Contains the HTTP Listener Reponse Object.
 
-These 2 vars could be used like this:
+## Authentication
 
-    if (!$context.User.Identity.IsAuthenticated)
-    {
-        $response.StatusCode = 403 #
-        $buffer = [System.Text.Encoding]::UTF8.GetBytes("You need to be authorized to acces this page.")
-        $response.ContentLength64 = $buffer.Length
-        $response.OutputStream.Write($buffer, 0, $buffer.Length)
+if user need to be authenticated you could use the folow code sample
+#Users should be authenticated.
+
+    if (!$context.User.Identity.IsAuthenticated) {       
+        $response.StatusCode = 403
+        Return
     }
-    else 
-    {
-        $ViewData.UserIdentity = $context.User.Identity
-        $ViewData.UserName = $ViewData.UserIdentity 
-        'More of your code here'
-    }
+
 
 Controller Execution is dertmined by the first folder part of the URL
 http://localhost/ means /
