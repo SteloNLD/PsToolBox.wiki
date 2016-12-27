@@ -12,16 +12,15 @@ Contains the HTTP Listener Reponse Object.
 
 ## Authentication
 
-if user need to be authenticated you could use the folow code sample
-#Users should be authenticated.
+if user need to be authenticated you could use the following code sample
 
     if (!$context.User.Identity.IsAuthenticated) {       
         $response.StatusCode = 403
         Return
     }
 
-
-Controller Execution is dertmined by the first folder part of the URL
+## URL mapping
+URL Execution is dertmined by the first folder part of the URL
 http://localhost/ means /
 http://localhost/home/ or http://localhost/home/about/ means home/
 
